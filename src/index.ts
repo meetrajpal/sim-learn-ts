@@ -257,3 +257,72 @@
 // }
 
 // type Result = MyReturnType<typeof greet>;
+
+function identity<T>(arg: T): T {
+  return arg;
+}
+
+function wrapInArray<T>(arg: T): T[] {
+  return [arg];
+}
+
+function makePair<T, U>(arg1: T, arg2: U): [T, U] {
+  return [arg1, arg2];
+}
+
+const a = identity<string>("hello"); // string
+const b = identity(123); // number
+
+const c = wrapInArray(5); // number[]
+const d = wrapInArray("hi"); // string[]
+
+const e = makePair("age", 25); // Result type: [string, number]
+
+function logLength<T extends { length: number }>(arg: T): number {
+  return arg.length;
+}
+
+function merge<T, U>(obj1: T, obj2: U): T & U {
+  return Object.assign({}, obj1, obj2);
+}
+
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+function setProperty<T, K extends keyof T>(obj: T, key: K, val: T[K]): T[K] {
+  return (obj[key] = val);
+}
+
+const user = { name: "John", age: 30 };
+
+getProperty(user, "name"); // string
+getProperty(user, "age"); // number
+
+const obj = merge({ name: "John" }, { age: 30 }); // { name: string; age: number }
+
+function doubleIfNumber<t extends number | { value: number }>(arg: t): number {
+  return typeof arg === "number" ? arg * 2 : arg.value * 2;
+}
+
+// Takes an object type T
+
+// Takes a subset of keys K extends keyof T
+
+// Returns a new type with only those keys
+
+type MyPick<T, K extends keyof T> = {
+  [P in K]: T[P];
+};
+
+type MyPartial<T> = {
+  [P in keyof T]?: T[P];
+};
+
+type MyReadonly<T> = {
+  readonly [P in keyof T]: T[P];
+};
+
+type User = { name: string; age: number; email: string };
+type NameOnly = MyPick<User, "name" | "age">; // { name: string }
+type p = MyReadonly<User>;
